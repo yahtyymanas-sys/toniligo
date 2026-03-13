@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(to bottom,#dfe9f3,#ffffff);
+text-align:center;
+}
+
+/* main game box */
+.game-box{
+background:#ffffff;
+padding:40px;
+border-radius:15px;
+width:420px;
+color:#333;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* device text */
+#device{
+font-size:14px;
+color:#666;
+margin-bottom:10px;
+}
+
+/* hands section */
+.hands{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.hands div{
+flex:1;
+}
+
+img{
+width:100px;
+}
+
+/* choices */
+.choices img{
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+border-radius:10px;
+}
+
+.choices img:hover{
+transform:scale(1.2);
+box-shadow:0 0 10px #999;
+}
+
+/* animation */
+@keyframes shake{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+.animate{
+animation:shake 0.5s;
+}
+
+/* result styling */
+#result{
+margin-top:20px;
+font-size:26px;
+font-weight:bold;
+padding:10px;
+border-radius:10px;
+}
+
+/* PLAYER WIN */
+.win{
+color:#28a745;
+}
+
+/* AI WIN */
+.lose{
+color:#dc3545;
+}
+
+/* DRAW */
+.draw{
+color:#f4a261;
+}
+
+/* button */
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#4a90e2;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#357abd;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="game-box">
+<h1>Rock Paper Scissors</h1>
+<p>Battle the AI</p>
+<button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="game-box" style="display:none;">
+
+<h2>Battle Arena</h2>
+<p id="device"></p>
+
+<div class="hands">
+<div>
+<h3>You</h3>
+<img id="playerHand" src="../img/rocked.png">
+</div>
+<div>
+<h3>AI</h3>
+<img id="aiHand" src="../img/rocked.png">
+</div>
+</div>
+
+<h3>Choose</h3>
+
+<div class="choices">
+<img src="./rocked.png" onclick="play('rock')">
+<img src="./papered.png" onclick="play('paper')">
+<img src="./scissored.png" onclick="play('scissors')">
+</div>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+/* start game */
+function startGame(){
+document.getElementById("intro").style.display="none";
+document.getElementById("game").style.display="block";
+}
+
+/* detect device (PHONE / TABLET ONLY) */
+function detectDevice(){
+
+const deviceText=document.getElementById("device");
+
+if(window.innerWidth <= 600){
+deviceText.innerText="Device: Phone 📱";
+}
+else if(window.innerWidth <= 1024){
+deviceText.innerText="Device: Tablet 📲";
+}
+else{
+deviceText.innerText=""; // computer shows nothing
+}
+
+}
+
+detectDevice();
+
+/* game elements */
+
+const playerHand=document.getElementById("playerHand");
+const aiHand=document.getElementById("aiHand");
+const result=document.getElementById("result");
+
+const images={
+rock:"../img/rocked.png",
+paper:"../img/papered.png",
+scissors:"../img/scissored.png"
+}
+
+/* play game */
+
+function play(playerChoice){
+
+const choices=["rock","paper","scissors"];
+const aiChoice=choices[Math.floor(Math.random()*3)];
+
+playerHand.classList.add("animate");
+aiHand.classList.add("animate");
+
+setTimeout(()=>{
+
+playerHand.classList.remove("animate");
+aiHand.classList.remove("animate");
+
+playerHand.src=images[playerChoice];
+aiHand.src=images[aiChoice];
+
+result.innerText=getWinner(playerChoice,aiChoice);
+
+},500);
+
+}
+
+/* winner logic */
+
+function getWinner(player,ai){
+
+result.classList.remove("win","lose","draw");
+
+if(player===ai){
+result.classList.add("draw");
+return "DRAW!";
+}
+
+if(
+(player==="rock" && ai==="scissors") ||
+(player==="paper" && ai==="rock") ||
+(player==="scissors" && ai==="paper")
+){
+result.classList.add("win");
+return "YOU WIN!";
+}
+
+result.classList.add("lose");
+return "AI WINS!";
+
+}
+
+</script>
+
+</body>
+</html>
